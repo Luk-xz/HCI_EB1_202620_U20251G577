@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ApuestaYa - Pantalla de apuestas detalladas, consulta con IA, historial y estadísticas para usuarios experimentados.">
+  <title>ApuestaYa – Realizar Apuesta (Experimentados)</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header Unificado | Principio: Consistencia y estándares (Nielsen) -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">AY</span>ApuestaYa</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+        <li><a href="pantalla2.html" aria-current="page"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+        <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+        <li><a href="index.html#guia-principiantes"><span class="icono" aria-hidden="true">📖</span>Guía</a></li>
+      </ul>
+    </nav>
+    <div class="fila">
+      <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+        <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+      </div>
+      <div class="pila">
+        <a href="index.html" class="btn btn-primario btn-icono" aria-label="Ir a configuración en Menú">⚙️</a>
+        <button type="button" class="btn btn-borde" data-toggle="#promo-p2" aria-expanded="true" aria-controls="promo-p2" aria-label="Mostrar u ocultar publicidad">P</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Menú</a></li>
+        <li><span aria-current="page">Apuesta detallada</span></li>
+      </ol>
+    </nav>
+
+    <!-- Bloque: Cabecera de Pantalla | Principio: Jerarquía visual, Flexibilidad y eficiencia -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Adulto ya experimentado en apuestas</span>
+      <h1>Apuesta y análisis estadístico en vivo</h1>
+      <p>Consulta tendencias con IA arriba, revisa tu historial reciente y ejecuta tus selecciones combinadas con control total.</p>
+    </div>
+
+    <!-- Bloque: Consulta IA arriba del todo en Apuesta (como opción de búsqueda) | Principio: Eficiencia, Human-AI Interaction -->
+    <section class="ia-panel seccion" aria-labelledby="busqueda-ia-titulo">
+      <div class="fila-entre">
+        <span class="ia-etiqueta">✨ Consultar IA · Análisis estadístico (Simulación)</span>
+        <button type="button" class="btn btn-texto" data-toggle="#ia-porque-p2" aria-expanded="false">¿Por qué veo esto?</button>
+      </div>
+      <h2 id="busqueda-ia-titulo" class="mb-0">Consultar IA sobre cuotas, rachas y lesiones</h2>
+      <form class="buscador" role="search" onsubmit="event.preventDefault(); mostrarToast('IA analizando estadísticas del encuentro...'); document.getElementById('respuesta-busqueda-ia').hidden = false;">
+        <label for="input-consultar-ia" class="solo-lector">Consultar IA</label>
+        <input id="input-consultar-ia" type="search" placeholder="Consultar IA: ej. ¿Cuántos córners promedia Alianza Lima de local?" autocomplete="off">
+        <button type="button" class="btn btn-borde btn-icono btn-voz" data-voz="#input-consultar-ia" data-voz-texto="Historial de goles en los últimos 5 clásicos peruanos" aria-label="Consultar IA por voz">🎤</button>
+        <button class="btn btn-primario" type="submit">Consultar IA</button>
+      </form>
+      <div id="respuesta-busqueda-ia" class="ia-sugerencia" hidden>
+        <div class="fila-entre">
+          <strong>Resultado IA: Promedio de 6.4 córners por partido en casa</strong>
+          <button type="button" class="btn btn-texto" data-descartar="Consulta IA descartada.">Descartar</button>
+        </div>
+        <p class="mb-0">En los últimos 10 encuentros de Liga 1, el local superó la línea de 5.5 córners en el 80 % de los casos.</p>
+      </div>
+      <p id="ia-porque-p2" class="ia-porque" hidden>Este buscador procesa estadísticas históricas oficiales de los últimos 20 partidos para responder consultas específicas antes de que fijes tu monto.</p>
+      <p class="ia-aviso mb-0">La IA puede equivocarse. Contrasta los datos con las alineaciones confirmadas antes de apostar.</p>
+    </section>
+
+    <!-- Bloque: Estructura de 3 columnas del boceto P2 (Izquierda: Realizar apuesta + Resumen anteriores | Centro: Boleto Apuesta | Derecha: Información de apuesta 1..8 + Promoción) -->
+    <div class="grid-3 seccion">
+
+      <!-- Columna 1: Realizar apuesta (visual del partido) + Resumen de apuestas anteriores -->
+      <div class="pila">
+        <section class="tarjeta tarjeta--destacada" aria-labelledby="col1-apuesta">
+          <h2 id="col1-apuesta">Realizar apuesta</h2>
+          <div class="simulacion" role="img" aria-label="Gráfico táctico en vivo: Alianza Lima vs Universitario">
+            <span class="dato-grande" aria-hidden="true">⚽ 📈</span>
+            <p class="negrita mt-4 mb-0">Alianza Lima vs. Universitario</p>
+            <p class="texto-suave mb-0">Posesión: 58 % – 42 % · Remates: 9 – 4</p>
+          </div>
+          <p class="texto-suave mb-0">Mercado seleccionado: <strong>Hándicap Asiático -0.5</strong></p>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="resumen-ant-titulo">
+          <h2 id="resumen-ant-titulo">Resumen de apuestas anteriores</h2>
+          <ul class="lista-check">
+            <li class="cumple">Combinada Champions (Cuota 4.20) · Ganada +S/ 210.00</li>
+            <li class="cumple">Melgar Gana (Cuota 1.95) · Ganada +S/ 97.50</li>
+            <li class="no-cumple">Más de 3.5 goles Premier (Cuota 2.50) · Perdida -S/ 40.00</li>
+          </ul>
+          <p class="negrita mb-0">Balance semanal: <span class="insignia insignia--exito">+S/ 267.50</span></p>
+        </section>
+      </div>
+
+      <!-- Columna 2: Formulario de Apuesta + Botón Realizar apuesta -->
+      <section class="tarjeta tarjeta--acento" aria-labelledby="boleto-titulo">
+        <div class="fila-entre">
+          <h2 id="boleto-titulo" class="mb-0">Apuesta</h2>
+          <span class="insignia insignia--acento">Cuota total: 3.42</span>
+        </div>
+        <form class="formulario" data-validar data-exito="¡Apuesta registrada en tu historial con éxito!" data-confirmar="#dlg-confirmar-p2">
+          <div class="campo">
+            <label for="tipo-apuesta">Tipo de boleto <span class="requerido" aria-hidden="true">*</span></label>
+            <select id="tipo-apuesta" required>
+              <option value="combinada">Combinada (2 selecciones)</option>
+              <option value="simple">Simple</option>
+              <option value="sistema">Sistema 2/3</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="monto-apuesta">Monto a apostar (S/) <span class="requerido" aria-hidden="true">*</span></label>
+            <input id="monto-apuesta" type="number" min="5" max="5000" value="50" required aria-describedby="monto-ayuda monto-error">
+            <span class="ayuda" id="monto-ayuda">Ganancia potencial estimada: S/ 171.00</span>
+            <p class="msg-error" id="monto-error"></p>
+          </div>
+          <label class="opcion"><input type="checkbox" checked> Aceptar cambios automáticos de cuota al alza</label>
+          <button type="submit" class="btn btn-primario btn-bloque btn-grande">Realizar apuesta</button>
+        </form>
+      </section>
+
+      <!-- Columna 3: Información de apuesta (Items 1, 2, 3 y 4, 8, 6 con iconos) + Promoción -->
+      <div class="pila">
+        <section class="tarjeta" aria-labelledby="info-apuesta-titulo">
+          <h2 id="info-apuesta-titulo">Información de apuesta</h2>
+          <div class="grid-2">
+            <div class="tarjeta">
+              <span class="negrita">1. Cuota 1.85</span>
+              <span class="texto-suave">Gana Local 📺</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">4. Hándicap</span>
+              <span class="texto-suave">-0.5 Goles 📊</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">2. Córners</span>
+              <span class="texto-suave">+8.5 Total 🚩</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">8. Tarjetas</span>
+              <span class="texto-suave">+4.5 Amarillas 🟨</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">3. Cashout</span>
+              <span class="texto-suave">Disponible ⚡</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">6. Racha</span>
+              <span class="texto-suave">4V - 1E 🔥</span>
+            </div>
+          </div>
+        </section>
+
+        <aside id="promo-p2" class="tarjeta" aria-label="Promoción para usuarios frecuentes">
+          <span class="insignia">Promoción</span>
+          <h3 class="mb-0">Potenciador +15 % en combinadas</h3>
+          <p class="texto-suave mb-0">Aplica automáticamente en boletos de 3 o más selecciones de fútbol sudamericano.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Modal de confirmación preventiva -->
+    <dialog class="modal" id="dlg-confirmar-p2" aria-labelledby="dlg-confirmar-p2-t">
+      <h2 id="dlg-confirmar-p2-t">¿Confirmar jugada de S/ 50.00?</h2>
+      <p>Cuota total: 3.42 · Ganancia potencial: S/ 171.00. Una vez confirmada, podrás gestionarla desde Cashout.</p>
+      <div class="modal-acciones">
+        <button class="btn btn-borde" type="button" data-cerrar>Revisar boleto</button>
+        <button class="btn btn-primario" type="button" data-confirmar-ok>Confirmar apuesta</button>
+      </div>
+    </dialog>
+
+    <!-- Tabla comparativa de cuotas para segmento experimentado -->
+    <section class="seccion" aria-label="Comparador de mercados">
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <caption>Comparación de mercados en vivo — Alianza Lima vs. Universitario</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mercado</th>
+              <th scope="col">Cuota</th>
+              <th scope="col">Probabilidad implícita</th>
+              <th scope="col">Cashout</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Gana Alianza Lima (1)</th>
+              <td class="mejor">1.85 ✓</td>
+              <td>54.1 %</td>
+              <td>Activo</td>
+            </tr>
+            <tr>
+              <th scope="row">Más de 2.5 goles</th>
+              <td>2.10</td>
+              <td>47.6 %</td>
+              <td>Activo</td>
+            </tr>
+            <tr>
+              <th scope="row">Ambos equipos anotan</th>
+              <td>1.95</td>
+              <td>51.3 %</td>
+              <td>Activo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Nota de decisiones HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Clasificación múltiple y puertas de entrada → Buscador de consulta IA superior, migas de pan y bloques de 3 columnas (visual/historial, boleto y datos técnicos).</li>
+        <li><strong>Usabilidad:</strong> Flexibilidad y eficiencia de uso + prevención de errores → Atajo de búsqueda IA arriba, comparación directa en tabla, validación numérica y modal de confirmación antes de ejecutar el monto.</li>
+        <li><strong>Diseño inclusivo:</strong> Etiquetas explícitas en todos los controles y contraste AA en tablas e insignias de estado.</li>
+        <li><strong>Diseño de interacción:</strong> Cierre del diálogo y restricciones → Confirmación explícita de apuesta con retroalimentación toast y estado de ganancia potencial visible.</li>
+        <li><strong>IA / interfaz emergente:</strong> Buscador "Consultar IA" con entrada de voz simulada, explicación "¿Por qué veo esto?", opción de descarte con "Deshacer" y advertencia de verificación.</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco puro (#FFFFFF) fondo · 30 % Rojo intenso (#B91C1C) header, encabezados de tabla y footer · 10 % Amarillo vibrante (#FACC15) botón Realizar apuesta y Consultar IA.</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  <ul>
+    <li><a href="index.html"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+    <li><a href="pantalla2.html" aria-current="page"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+    <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+  </ul>
+</nav>
+
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 ApuestaYa · HCI EB1 · Estudiante – Código</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
