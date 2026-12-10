@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ApuestaYa - Plataforma de apuestas deportivas con guía para principiantes, top en vivo y configuración accesible.">
+  <title>ApuestaYa – Menú e Inicio (Principiantes)</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header Unificado | Principio: Consistencia y estándares (Nielsen), Navegación focalizada -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">AY</span>ApuestaYa</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+        <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+        <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+        <li><a href="#guia-principiantes"><span class="icono" aria-hidden="true">📖</span>Guía</a></li>
+      </ul>
+    </nav>
+    <div class="fila">
+      <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+        <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+      </div>
+      <!-- Ruedita de configuración y control de publicidad debajo -->
+      <div class="pila">
+        <button type="button" class="btn btn-primario btn-icono" data-toggle="#panel-configuracion" aria-expanded="false" aria-controls="panel-configuracion" aria-label="Abrir configuración">⚙️</button>
+        <button type="button" class="btn btn-borde" data-toggle="#banner-publicidad" aria-expanded="true" aria-controls="banner-publicidad" aria-label="Mostrar u ocultar publicidad" title="Alternar publicidad">P</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <!-- Bloque: Cabecera de Pantalla | Principio: Jerarquía visual, Reconocer exclusión -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Joven adulto recién metido a apuestas</span>
+      <h1>Top de apuestas en vivo y guía rápida</h1>
+      <p>Explora los partidos más jugados hoy con cuotas claras, recibe ayuda de nuestra IA y realiza tu primera jugada sin complicaciones.</p>
+    </div>
+
+    <!-- Bloque: Vista Desplegable de Configuración (Sub-wireframe inferior de P1) | Principio: Control y libertad del usuario -->
+    <section id="panel-configuracion" class="tarjeta tarjeta--acento seccion" aria-labelledby="config-titulo" hidden>
+      <div class="fila-entre">
+        <div>
+          <span class="insignia insignia--acento">Panel de ajustes</span>
+          <h2 id="config-titulo" class="mt-4">Configuración de tu cuenta</h2>
+        </div>
+        <button type="button" class="btn btn-borde" data-toggle="#panel-configuracion" aria-expanded="true">Volver al inicio</button>
+      </div>
+
+      <div class="grid-3">
+        <!-- Columna 1: 3 opciones numeradas + Consulta IA -->
+        <div class="pila">
+          <div class="tarjeta">
+            <div class="fila-entre">
+              <span class="negrita">1. Límite diario responsable</span>
+              <span aria-hidden="true">🛡️</span>
+            </div>
+            <p class="texto-suave">Tope máximo configurado: S/ 50.00 por día para cuidar tu presupuesto.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="fila-entre">
+              <span class="negrita">2. Formato de cuotas</span>
+              <span aria-hidden="true">📊</span>
+            </div>
+            <p class="texto-suave">Decimal (ej. 1.85) — recomendado para entender cuánto ganas al instante.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="fila-entre">
+              <span class="negrita">3. Verificación rápida</span>
+              <span aria-hidden="true">✅</span>
+            </div>
+            <p class="texto-suave">DNI validado. Retiros habilitados a cuenta bancaria o billetera digital.</p>
+          </div>
+          <div class="fila-entre">
+            <button type="button" class="btn btn-secundario" data-abrir="#dlg-ia-config">🤖 Consulta IA</button>
+            <button type="button" class="btn btn-primario" data-toggle="#panel-configuracion" aria-expanded="true">Volver al inicio</button>
+          </div>
+        </div>
+
+        <!-- Columna 2: Descripción de privacidad y preferencias -->
+        <div class="tarjeta">
+          <h3>Preferencias y privacidad</h3>
+          <p>En ApuestaYa tú decides cómo recibir información. Ajusta tus alertas de partidos en vivo, resultados finales y recordatorios de juego responsable.</p>
+          <p class="texto-suave">Tus datos de actividad nunca se comparten con terceros y puedes modificar estas preferencias en cualquier momento.</p>
+          <fieldset>
+            <legend>Frecuencia de resumen</legend>
+            <label class="opcion"><input type="radio" name="freq" checked> Solo partidos guardados</label>
+            <label class="opcion"><input type="radio" name="freq"> Resumen semanal de jugadas</label>
+          </fieldset>
+        </div>
+
+        <!-- Columna 3: Activar notificaciones con botón 10% -->
+        <div class="tarjeta tarjeta--destacada">
+          <h3>🔔 Activar notificaciones</h3>
+          <p>Recibe avisos inmediatos cuando empiece tu partido favorito o cambie una cuota clave en vivo.</p>
+          <button type="button" class="btn btn-primario btn-bloque" data-toast="Notificaciones en vivo activadas correctamente">Activar</button>
+          <p class="ayuda">Puedes desactivar las alertas con un clic cuando lo desees.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque: Top Apuestas en Vivo estilo Netflix (Top 1-5 grandes + Top 6-10 compactos al costado) | Principio: Agrupación (Chunking), Divulgación progresiva -->
+    <section class="seccion" aria-labelledby="top-netflix-titulo">
+      <div class="fila-entre">
+        <h2 id="top-netflix-titulo">🔥 Top apuestas en vivo</h2>
+        <button type="button" class="btn btn-borde" data-toggle="#top-6-10" aria-expanded="true" aria-controls="top-6-10">Ver Top 6–10 ▾</button>
+      </div>
+
+      <div class="layout-lateral mt-4">
+        <!-- Columna derecha en el boceto: Top 6 al 10 en formato compacto -->
+        <aside id="top-6-10" class="pila" aria-label="Puestos 6 al 10 en vivo">
+          <div class="tarjeta">
+            <h3 class="mb-0">Top 6 – 10 (Más jugados)</h3>
+            <ul class="lista-check">
+              <li class="cumple"><strong>#6</strong> Melgar vs. Cienciano (Cuota 2.10)</li>
+              <li class="cumple"><strong>#7</strong> Arsenal vs. Chelsea (Cuota 1.95)</li>
+              <li class="parcial"><strong>#8</strong> Lakers vs. Celtics (Cuota 1.80)</li>
+              <li class="cumple"><strong>#9</strong> Boca Jrs vs. River (Cuota 2.40)</li>
+              <li class="cumple"><strong>#10</strong> Alcaraz vs. Sinner (Cuota 1.75)</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Bloque principal: Top 1 al 5 tipo carrusel Netflix -->
+        <div class="grid-3" aria-label="Top 5 apuestas en vivo">
+          <article class="tarjeta tarjeta--destacada">
+            <div class="tarjeta-cabecera">
+              <span class="insignia insignia--acento">#1 EN VIVO · 64'</span>
+              <span class="insignia insignia--exito">Cuota 1.85</span>
+            </div>
+            <h3>Alianza Lima vs. Universitario</h3>
+            <p class="texto-suave">Clásico Peruano · Gana Local</p>
+            <div class="tarjeta-acciones">
+              <a class="btn btn-primario" href="pantalla2.html">Seleccionar</a>
+              <button class="btn btn-borde" type="button" data-guardar="Partido #1 guardado en favoritos">☆ Guardar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <span class="insignia insignia--acento">#2 EN VIVO · 38'</span>
+              <span class="insignia insignia--exito">Cuota 2.15</span>
+            </div>
+            <h3>Real Madrid vs. Barcelona</h3>
+            <p class="texto-suave">LaLiga · Más de 2.5 goles</p>
+            <div class="tarjeta-acciones">
+              <a class="btn btn-primario" href="pantalla2.html">Seleccionar</a>
+              <button class="btn btn-borde" type="button" data-guardar="Partido #2 guardado en favoritos">☆ Guardar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <span class="insignia insignia--acento">#3 EN VIVO · 71'</span>
+              <span class="insignia insignia--exito">Cuota 1.90</span>
+            </div>
+            <h3>Sporting Cristal vs. Cusco FC</h3>
+            <p class="texto-suave">Liga 1 · Ambos anotan</p>
+            <div class="tarjeta-acciones">
+              <a class="btn btn-primario" href="pantalla2.html">Seleccionar</a>
+              <button class="btn btn-borde" type="button" data-guardar="Partido #3 guardado en favoritos">☆ Guardar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <span class="insignia insignia--info">#4 EN VIVO · 22'</span>
+              <span class="insignia">Cuota 2.05</span>
+            </div>
+            <h3>Man. City vs. Liverpool</h3>
+            <p class="texto-suave">Premier League · Empate o Visita</p>
+            <div class="tarjeta-acciones">
+              <a class="btn btn-primario" href="pantalla2.html">Seleccionar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <span class="insignia insignia--info">#5 EN VIVO · 50'</span>
+              <span class="insignia">Cuota 1.72</span>
+            </div>
+            <h3>Perú vs. Chile (Sub-20)</h3>
+            <p class="texto-suave">Sudamericano · Gana Perú</p>
+            <div class="tarjeta-acciones">
+              <a class="btn btn-primario" href="pantalla2.html">Seleccionar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque: Realizar Apuesta (Imagen partido de fútbol + botón Realizar apuesta) + Promoción discreta esquina inferior derecha -->
+    <section class="seccion" aria-labelledby="realizar-apuesta-titulo">
+      <div class="grid-2">
+        <article class="tarjeta tarjeta--destacada">
+          <h2 id="realizar-apuesta-titulo">⚽ Realizar apuesta rápida</h2>
+          <div class="simulacion" role="img" aria-label="Cancha de fútbol en vivo: Alianza Lima 1 - 0 Universitario, minuto 64">
+            <span class="dato-grande" aria-hidden="true">🏟️ ⚽</span>
+            <p class="negrita mt-4 mb-0">Alianza Lima 1 – 0 Universitario (Min. 64)</p>
+            <p class="texto-suave mb-0">Cuota recomendada para principiantes: 1.85 (Gana Local)</p>
+          </div>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-grande" href="pantalla2.html">Realizar apuesta</a>
+            <button type="button" class="btn btn-borde" data-toast="Cuota 1.85 fijada en tu boleto">Fijar cuota</button>
+          </div>
+        </article>
+
+        <!-- Promoción discreta en la esquina inferior derecha, ocultable con botón P del header -->
+        <aside id="banner-publicidad" class="tarjeta" aria-label="Promoción destacada">
+          <div class="fila-entre">
+            <span class="insignia">Promoción · Patrocinado</span>
+            <button type="button" class="btn btn-texto" data-toggle="#banner-publicidad" aria-expanded="true">Ocultar anuncio</button>
+          </div>
+          <h3 class="mb-0">Bono de bienvenida sin riesgo</h3>
+          <p class="texto-suave mb-0">Si tu primera jugada de hasta S/ 20 no acierta, te devolvemos el saldo en jugada gratis. Aplican términos.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bloque: Panel IA Transparente para Principiantes | Principio: Human-AI Interaction (Transparencia, explicabilidad y control) -->
+    <section class="ia-panel seccion" aria-labelledby="ia-p1-titulo">
+      <span class="ia-etiqueta">✨ Asistente de inicio IA · Simulación</span>
+      <h2 id="ia-p1-titulo" class="mb-0">Sugerencia segura para tu primera apuesta</h2>
+      <div class="ia-sugerencia">
+        <div class="fila-entre">
+          <strong>Alianza Lima vs. Universitario · Mercado "Doble Oportunidad (1X)"</strong>
+          <span class="insignia insignia--ia">Riesgo bajo</span>
+        </div>
+        <button class="btn btn-texto" type="button" data-toggle="#ia-porque-p1" aria-expanded="false">¿Por qué veo esto?</button>
+        <p id="ia-porque-p1" class="ia-porque" hidden>Porque indicaste que eres <strong>nuevo apostando</strong> y este mercado cubre dos resultados (victoria local o empate), reduciendo el riesgo inicial.</p>
+        <div class="ia-acciones">
+          <a class="btn btn-primario" href="pantalla2.html">Probar jugada</a>
+          <button class="btn btn-borde" type="button" data-abrir="#dlg-ia-config">Editar criterios</button>
+          <button class="btn btn-texto" type="button" data-descartar="Sugerencia descartada. Ajustaremos tus recomendaciones.">No me interesa</button>
+        </div>
+      </div>
+      <p class="ia-aviso">La IA puede equivocarse. Apuesta solo dinero destinado a entretenimiento y verifica las cuotas antes de confirmar.</p>
+    </section>
+
+    <!-- Modal de criterios IA -->
+    <dialog class="modal" id="dlg-ia-config" aria-labelledby="dlg-ia-config-t">
+      <h2 id="dlg-ia-config-t">Personaliza la ayuda de IA</h2>
+      <fieldset>
+        <legend>¿Qué debe priorizar la IA?</legend>
+        <label class="opcion"><input type="checkbox" checked> Mercados simples (Ganador / Doble oportunidad)</label>
+        <label class="opcion"><input type="checkbox" checked> Partidos de liga local (Liga 1)</label>
+        <label class="opcion"><input type="checkbox"> Alertas de límite de presupuesto</label>
+      </fieldset>
+      <div class="modal-acciones">
+        <button class="btn btn-borde" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="button" data-cerrar data-toast="Preferencias de IA actualizadas">Guardar</button>
+      </div>
+    </dialog>
+
+    <!-- Bloque: Guía rápida para principiantes | Principio: Ayuda y documentación (Nielsen), Lenguaje simple -->
+    <details id="guia-principiantes" class="glosario seccion">
+      <summary>📖 Guía rápida: ¿Cómo funciona una cuota de apuesta?</summary>
+      <dl>
+        <dt class="negrita">Cuota (ej. 1.85)</dt>
+        <dd>Es el número por el que se multiplica tu monto apostado. Si apuestas S/ 10 a cuota 1.85, recibes S/ 18.50 en total si aciertas.</dd>
+        <dt class="negrita">Apuesta en vivo</dt>
+        <dd>Es una jugada que realizas mientras el partido se está disputando; las cuotas cambian según lo que ocurre en la cancha.</dd>
+      </dl>
+    </details>
+
+    <!-- Nota de decisiones HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Agrupación (chunking) y divulgación progresiva → Top 5 en vivo visible en tarjetas principales y Top 6–10 desplegable al costado; panel de configuración oculto bajo el botón de engranaje.</li>
+        <li><strong>Usabilidad:</strong> Control y libertad del usuario + ayuda y documentación → Botón "P" para ocultar publicidad, botón "Volver al inicio" en configuración, toast de confirmación al activar notificaciones y glosario de términos.</li>
+        <li><strong>Diseño inclusivo:</strong> Reconocer la exclusión y contraste AA → Barra de accesibilidad (A−, A+, 🌓), áreas táctiles ≥ 44 px y texto oscuro sobre acento amarillo.</li>
+        <li><strong>Diseño de interacción:</strong> Mapeo y retroalimentación inmediata → Cada botón "Seleccionar" y "Guardar" está dentro de su tarjeta de partido y dispara confirmación visual inmediata.</li>
+        <li><strong>IA / interfaz emergente:</strong> Sugerencia de mercado de bajo riesgo para principiantes con botón "¿Por qué veo esto?", edición de criterios, descarte con opción "Deshacer" y aviso de verificación.</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco puro (#FFFFFF) fondo · 30 % Rojo intenso (#B91C1C) header, títulos y footer · 10 % Amarillo vibrante (#FACC15) botón principal Activar y estados activos.</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<!-- Navegación inferior para uso rápido en móvil -->
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  <ul>
+    <li><a href="index.html" aria-current="page"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+    <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+    <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+  </ul>
+</nav>
+
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 ApuestaYa · HCI EB1 · Estudiante – Código</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
