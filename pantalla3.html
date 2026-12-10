@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ApuestaYa - Pantalla para apuestas en grupo o locales con confirmación de seguridad y resumen compartido.">
+  <title>ApuestaYa – Apuesta en Grupo (Locales)</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header Unificado | Principio: Consistencia y estándares (Nielsen) -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">AY</span>ApuestaYa</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+        <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+        <li><a href="pantalla3.html" aria-current="page"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+        <li><a href="index.html#guia-principiantes"><span class="icono" aria-hidden="true">📖</span>Guía</a></li>
+      </ul>
+    </nav>
+    <div class="fila">
+      <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+        <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+      </div>
+      <div class="pila">
+        <a href="index.html" class="btn btn-primario btn-icono" aria-label="Ir a configuración en Menú">⚙️</a>
+        <button type="button" class="btn btn-borde" data-toggle="#promo-p3" aria-expanded="true" aria-controls="promo-p3" aria-label="Mostrar u ocultar publicidad">P</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Menú</a></li>
+        <li><span aria-current="page">Apuesta en grupo</span></li>
+      </ol>
+    </nav>
+
+    <!-- Bloque: Cabecera de Pantalla | Principio: Jerarquía visual, Uso equitativo -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Personas que salen a apostar en grupo / locales</span>
+      <h1>Apuesta grupal compartida</h1>
+      <p>Coordina la jugada de tu mesa, verifica el aviso de confirmación antes de enviar y comparte el código del boleto en el local.</p>
+    </div>
+
+    <!-- Bloque: Estructura de 3 columnas del boceto P3 (Izquierda: Realizar apuesta + Resumen | Centro: Aviso "¿Seguro que quiere realizar la apuesta?" + Realizar + "La apuesta se realizó" | Derecha: Información de apuesta + Promoción) -->
+    <div class="grid-3 seccion">
+
+      <!-- Columna 1: Realizar apuesta (visual) + Resumen del grupo -->
+      <div class="pila">
+        <section class="tarjeta tarjeta--destacada" aria-labelledby="p3-col1-t">
+          <h2 id="p3-col1-t">Realizar apuesta</h2>
+          <div class="simulacion" role="img" aria-label="Boleto grupal de mesa: 4 participantes conectados">
+            <span class="dato-grande" aria-hidden="true">👥 🎟️</span>
+            <p class="negrita mt-4 mb-0">Mesa #4 · Polla Peruana</p>
+            <p class="texto-suave mb-0">4 amigos conectados · Pozo acumulado: S/ 80.00</p>
+          </div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="p3-resumen-t">
+          <h2 id="p3-resumen-t">Resumen</h2>
+          <ul class="lista-check">
+            <li class="cumple">Carlos M. — Aportó S/ 20.00 (Confirmado)</li>
+            <li class="cumple">Lucía R. — Aportó S/ 20.00 (Confirmado)</li>
+            <li class="cumple">Diego P. — Aportó S/ 20.00 (Confirmado)</li>
+            <li class="cumple">Tú — Aportas S/ 20.00 (Listo)</li>
+          </ul>
+          <p class="negrita mb-0">Premio estimado a repartir: <span class="insignia insignia--exito">S/ 148.00 (S/ 37.00 c/u)</span></p>
+        </section>
+      </div>
+
+      <!-- Columna 2: Apuesta + Aviso "¿Seguro que quiere realizar la apuesta?" + Botón Realizar + Mensaje "La apuesta se realizó" -->
+      <section class="tarjeta tarjeta--acento" aria-labelledby="p3-centro-t">
+        <h2 id="p3-centro-t">Apuesta</h2>
+        <div class="alerta alerta--aviso" role="note">
+          <span class="icono" aria-hidden="true">⚠️</span>
+          <div>
+            <strong>Aviso</strong>
+            <p class="mb-0">¿Seguro que quiere realizar la apuesta? Todos los integrantes del grupo recibirán una copia del ticket.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <p class="negrita mb-0">Selección acordada por el grupo:</p>
+          <p class="texto-suave mb-0">Alianza Lima gana a Universitario · Cuota 1.85 · Monto grupal S/ 80.00</p>
+        </div>
+
+        <button type="button" class="btn btn-primario btn-grande btn-bloque" data-toggle="#confirmacion-realizada" aria-expanded="false" aria-controls="confirmacion-realizada" data-toast="¡La apuesta se realizó correctamente!">Realizar</button>
+
+        <div id="confirmacion-realizada" class="alerta alerta--exito" role="status" hidden>
+          <span class="icono" aria-hidden="true">✅</span>
+          <div>
+            <strong>La apuesta se realizó.</strong>
+            <p class="mb-0">Código de ticket para ventanilla o app: <strong>#GRP-9482</strong>. Se notificó a los 4 miembros.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna 3: Información de apuesta (4 bloques) + Promoción -->
+      <div class="pila">
+        <section class="tarjeta" aria-labelledby="p3-info-t">
+          <h2 id="p3-info-t">Información de apuesta</h2>
+          <div class="grid-2">
+            <div class="tarjeta">
+              <span class="negrita">Participantes</span>
+              <span class="texto-suave">4 personas 👥</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">Cuota fija</span>
+              <span class="texto-suave">1.85 cerrada 🔒</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">Reparto</span>
+              <span class="texto-suave">25 % c/u ⚖️</span>
+            </div>
+            <div class="tarjeta">
+              <span class="negrita">Cobro</span>
+              <span class="texto-suave">Local o App 🏪</span>
+            </div>
+          </div>
+        </section>
+
+        <aside id="promo-p3" class="tarjeta" aria-label="Promoción para grupos">
+          <span class="insignia">Promoción</span>
+          <h3 class="mb-0">Jugada gratis en grupo</h3>
+          <p class="texto-suave mb-0">Al armar una jugada compartida de 4 o más amigos, reciben S/ 10 extra para el próximo partido.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Bloque: Panel IA de reparto justo y verificación grupal | Principio: Human-AI Interaction -->
+    <section class="ia-panel seccion" aria-labelledby="ia-p3-titulo">
+      <span class="ia-etiqueta">✨ Asistente de grupo IA · Simulación</span>
+      <h2 id="ia-p3-titulo" class="mb-0">División automática de aportes y consenso</h2>
+      <div class="ia-sugerencia">
+        <div class="fila-entre">
+          <strong>Propuesta de reparto equitativo: S/ 20.00 por participante</strong>
+          <span class="insignia insignia--ia">Consenso: 4/4</span>
+        </div>
+        <button class="btn btn-texto" type="button" data-toggle="#ia-porque-p3" aria-expanded="false">¿Por qué veo esto?</button>
+        <p id="ia-porque-p3" class="ia-porque" hidden>Porque los 4 integrantes ingresaron el mismo monto base (S/ 20.00) y la IA calculó la proporción exacta del premio (25 % cada uno) para evitar errores de cálculo manual.</p>
+        <div class="ia-acciones">
+          <button class="btn btn-primario" type="button" data-toast="Reparto equitativo confirmado para el grupo">Aceptar reparto</button>
+          <button class="btn btn-borde" type="button" data-abrir="#dlg-ia-grupo">Editar montos</button>
+          <button class="btn btn-texto" type="button" data-descartar="Sugerencia de reparto descartada.">No me interesa</button>
+        </div>
+      </div>
+      <p class="ia-aviso mb-0">La IA puede equivocarse. Verifica los montos aportados por cada integrante antes de confirmar el ticket grupal.</p>
+    </section>
+
+    <dialog class="modal" id="dlg-ia-grupo" aria-labelledby="dlg-ia-grupo-t">
+      <h2 id="dlg-ia-grupo-t">Ajustar aporte individual</h2>
+      <div class="campo">
+        <label for="aporte-grupo">Tu aporte en soles (S/)</label>
+        <input id="aporte-grupo" type="number" min="5" max="500" value="20">
+      </div>
+      <div class="modal-acciones">
+        <button class="btn btn-borde" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="button" data-cerrar data-toast="Aporte grupal actualizado">Guardar</button>
+      </div>
+    </dialog>
+
+    <!-- Nota de decisiones HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Principio de objetos y jerarquía clara → 3 columnas diferenciadas: resumen de participantes a la izquierda, confirmación central con aviso destacado y ficha técnica de apuesta a la derecha.</li>
+        <li><strong>Usabilidad:</strong> Prevención de errores y visibilidad del estado del sistema → Aviso explícito "¿Seguro que quiere realizar la apuesta?" antes de ejecutar y confirmación inmediata "La apuesta se realizó" con código de ticket.</li>
+        <li><strong>Diseño inclusivo:</strong> Tolerancia al error y bajo esfuerzo físico → Botón "Realizar" grande (≥ 56 px de alto), lenguaje directo y contraste alto en alertas.</li>
+        <li><strong>Diseño de interacción:</strong> Cierre del diálogo (Shneiderman) y Ley de Fitts → Acción principal grande al centro que revela el comprobante final y dispara retroalimentación toast.</li>
+        <li><strong>IA / interfaz emergente:</strong> Cálculo asistido de reparto grupal con explicación "¿Por qué veo esto?", edición de montos, descarte reversible y aviso de verificación.</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco puro (#FFFFFF) fondo · 30 % Rojo intenso (#B91C1C) header, títulos y footer · 10 % Amarillo vibrante (#FACC15) botón Realizar y estado activo.</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  <ul>
+    <li><a href="index.html"><span class="icono" aria-hidden="true">🏠</span>Menú</a></li>
+    <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">⚡</span>Apuesta</a></li>
+    <li><a href="pantalla3.html" aria-current="page"><span class="icono" aria-hidden="true">👥</span>Grupo</a></li>
+  </ul>
+</nav>
+
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 ApuestaYa · HCI EB1 · Estudiante – Código</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
